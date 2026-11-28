@@ -1,13 +1,20 @@
-.settings-grid {
-    background-color: grey;
+.settings-header{
+    border-radius: 16px 16px 0px 0px;
+    line-height: 4px;
+    margin-bottom:12px;
 }
 
-.grid{
-    background-color: inherit ws;
+.settings-grid {
+    background-color: @theme_bg_color;
+    margin:32px;
+    border:1px solid rgba(1,1,1,0.7);
+    border-radius: 16px;
+    z-index : 2
 }
 
 .timer-label {
-    margin: 24px;
+    padding: 48px 32px;
+    margin-bottom: 12px;
     font-size: 64px;
 }
 

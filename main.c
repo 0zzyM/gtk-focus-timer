@@ -177,7 +177,6 @@ static void activate(GtkApplication *app, gpointer user_data) {
     gtk_widget_set_halign(settings_grid, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(settings_grid, GTK_ALIGN_CENTER);
 
-
     config_file = g_key_file_new();
     g_key_file_load_from_file(config_file, "./config.ini", G_KEY_FILE_NONE, NULL);
 
@@ -221,6 +220,7 @@ static void activate(GtkApplication *app, gpointer user_data) {
     gtk_widget_add_css_class(GTK_WIDGET(break_button), "action-btn");
     gtk_widget_add_css_class(GTK_WIDGET(grid), "grid");
     gtk_widget_add_css_class(GTK_WIDGET(settings_grid), "settings-grid");
+    gtk_widget_add_css_class(GTK_WIDGET(settings_header_bar), "settings-header");
 
     gtk_widget_set_cursor_from_name(play_button, "pointer");
     gtk_widget_set_cursor_from_name(settings_button, "pointer");
@@ -230,20 +230,21 @@ static void activate(GtkApplication *app, gpointer user_data) {
 
     gtk_grid_attach(GTK_GRID(grid), settings_button, 22, 0, 2, 1);
     gtk_grid_attach(GTK_GRID(grid), timer_label, 0, 1, 24, 24);
-    gtk_grid_attach(GTK_GRID(grid), play_button, 11, 26, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), play_button, 11, 30, 1, 1);
     gtk_grid_attach(GTK_GRID(grid), reset_button, 0, 0, 2, 2);
-    gtk_grid_attach(GTK_GRID(grid), focus_button, 8, 26, 2, 2);
-    gtk_grid_attach(GTK_GRID(grid), break_button, 14, 26, 2, 2);
+    gtk_grid_attach(GTK_GRID(grid), focus_button, 8, 30, 2, 2);
+    gtk_grid_attach(GTK_GRID(grid), break_button, 14, 30, 2, 2);
 
-    // gtk_grid_attach(GTK_GRID(settings_grid), close_settings_button, 0, 0, 1,
-    // 2);
-    gtk_grid_attach(GTK_GRID(settings_grid), settings_header_bar, 0, 0, 20, 2);
-    gtk_grid_attach(GTK_GRID(settings_grid), focus_setting_text, 5, 5, 5, 5);
-    gtk_grid_attach(GTK_GRID(settings_grid), focus_spin_button, 12, 5, 2, 2);
-    gtk_grid_attach(GTK_GRID(settings_grid), break_setting_text, 5, 10, 5, 5);
-    gtk_grid_attach(GTK_GRID(settings_grid), break_spin_button, 12, 10, 2, 2);
-    gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 12, 15, 5,
-                    5);
+    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 1);
+
+    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 15);
+
+    gtk_grid_attach(GTK_GRID(settings_grid), settings_header_bar, 0, 0, 20, 1);
+    gtk_grid_attach(GTK_GRID(settings_grid), focus_setting_text, 5, 2, 4, 2);
+    gtk_grid_attach(GTK_GRID(settings_grid), focus_spin_button, 12, 2, 2, 2);
+    gtk_grid_attach(GTK_GRID(settings_grid), break_setting_text, 5, 4, 4, 2);
+    gtk_grid_attach(GTK_GRID(settings_grid), break_spin_button, 12, 4, 2, 2);
+    gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 8, 8, 4,  2);
 
     static userData ud;
     ud.timerLabel = timer_label;
