@@ -50,7 +50,7 @@ void apply_settings(GtkButton *apply_settings_button, gpointer data) {
                                  GTK_WIDGET(aD->settingsGrid), true);
     set_focus_time(data);
     set_break_time(data);
-    g_key_file_save_to_file(aD->configFile, "./config.ini", NULL);
+    g_key_file_save_to_file(aD->configFile, "./assets/config.ini", NULL);
     if (aD->sourceID == 0)
         reset_timer(data);
 }

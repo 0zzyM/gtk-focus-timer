@@ -14,7 +14,7 @@ void activate(GtkApplication *app, gpointer data) {
     GtkMediaStream *alarm;
     GKeyFile *config_file;
 
-    gtk_css_provider_load_from_path(css, "style.css");
+    gtk_css_provider_load_from_path(css, "./assets/style.css");
     gtk_style_context_add_provider_for_display(
         gdk_display_get_default(), GTK_STYLE_PROVIDER(css),
         GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
@@ -37,8 +37,8 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_widget_set_valign(settings_grid, GTK_ALIGN_CENTER);
 
     config_file = g_key_file_new();
-    g_key_file_load_from_file(config_file, "./config.ini", G_KEY_FILE_NONE,
-                              NULL);
+    g_key_file_load_from_file(config_file, "./assets/config.ini",
+                              G_KEY_FILE_NONE, NULL);
 
     gint64 FOCUS_M =
         g_key_file_get_integer(config_file, "USER SETTINGS", "FOCUS_M", NULL);
@@ -54,7 +54,7 @@ void activate(GtkApplication *app, gpointer data) {
     break_button = gtk_button_new_with_label("Break");
 
     alarm = gtk_media_file_new();
-    gtk_media_file_set_filename(GTK_MEDIA_FILE(alarm), "./alarm.wav");
+    gtk_media_file_set_filename(GTK_MEDIA_FILE(alarm), "./assets/alarm.wav");
 
     settings_header_bar = gtk_header_bar_new();
     settings_title_label = gtk_label_new("Settings");
