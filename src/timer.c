@@ -99,7 +99,8 @@ static gboolean calculate_remaining(gpointer data) {
     gtk_label_set_text(GTK_LABEL(aD->timerLabel), lbl);
     if (aD->remainingTotalS <= 0) {
         gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 1);
-        gtk_button_set_label(GTK_BUTTON(aD->playButton), "►");
+        gtk_button_set_icon_name(GTK_BUTTON(aD->playButton),
+                                 "media-playback-start");
         return 0;
     }
     return 1;
@@ -118,11 +119,13 @@ void play_timer(GtkToggleButton *play_button, gpointer data) {
     }
     if (gtk_toggle_button_get_active(play_button)) {
         aD->target = g_get_monotonic_time() + aD->remainingTotalS * 1000000;
-        gtk_button_set_label(GTK_BUTTON(play_button), "⏸");
+        gtk_button_set_icon_name(GTK_BUTTON(play_button),
+                                 "media-playback-pause-symbolic");
         aD->sourceID =
             g_timeout_add(1000, G_SOURCE_FUNC(calculate_remaining), data);
     } else {
-        gtk_button_set_label(GTK_BUTTON(play_button), "►");
+        gtk_button_set_icon_name(GTK_BUTTON(aD->playButton),
+                                 "media-playback-start-symbolic");
         if (aD->sourceID != 0) {
             g_source_remove(aD->sourceID);
             aD->sourceID = 0;

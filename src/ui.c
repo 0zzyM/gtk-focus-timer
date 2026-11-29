@@ -1,6 +1,7 @@
 #include "data.h"
 #include "glib.h"
 #include "glibconfig.h"
+#include "gtk/gtk.h"
 #include "timer.h"
 
 void activate(GtkApplication *app, gpointer data) {
@@ -45,11 +46,13 @@ void activate(GtkApplication *app, gpointer data) {
     gint64 BREAK_M =
         g_key_file_get_integer(config_file, "USER SETTINGS", "BREAK_M", NULL);
 
-    settings_button = gtk_button_new_with_label("⚙");
+    settings_button = gtk_button_new_from_icon_name("emblem-system-symbolic");
     gchar *timer_str = g_strdup_printf("%02ld:00", FOCUS_M);
     timer_label = gtk_label_new(timer_str);
-    play_button = gtk_toggle_button_new_with_label("►");
-    reset_button = gtk_button_new_with_label("↻");
+    play_button = gtk_toggle_button_new();
+    gtk_button_set_icon_name(GTK_BUTTON(play_button),
+                             "media-playback-start-symbolic");
+    reset_button = gtk_button_new_from_icon_name("view-refresh-symbolic");
     focus_button = gtk_button_new_with_label(" Focus");
     break_button = gtk_button_new_with_label("Break");
 
@@ -67,7 +70,8 @@ void activate(GtkApplication *app, gpointer data) {
     focus_setting_text = gtk_label_new("Focus time:");
     break_setting_text = gtk_label_new("Break time:");
     apply_settings_button = gtk_button_new_with_label("Apply Settings");
-    close_settings_button = gtk_button_new_with_label("X");
+    close_settings_button =
+        gtk_button_new_from_icon_name("window-close-symbolic");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(settings_header_bar),
                             close_settings_button);
 
@@ -81,6 +85,8 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_widget_add_css_class(GTK_WIDGET(settings_grid), "settings-grid");
     gtk_widget_add_css_class(GTK_WIDGET(settings_header_bar),
                              "settings-header");
+    gtk_widget_add_css_class(GTK_WIDGET(apply_settings_button),
+                             "apply-settings-btn");
 
     gtk_widget_set_cursor_from_name(play_button, "pointer");
     gtk_widget_set_cursor_from_name(settings_button, "pointer");
@@ -104,7 +110,8 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(settings_grid), focus_spin_button, 12, 2, 2, 2);
     gtk_grid_attach(GTK_GRID(settings_grid), break_setting_text, 5, 4, 4, 2);
     gtk_grid_attach(GTK_GRID(settings_grid), break_spin_button, 12, 4, 2, 2);
-    gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 8, 8, 4, 2);
+    gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 12, 8, 2,
+                    2);
 
     static appData ad;
     ad.timerLabel = timer_label;
