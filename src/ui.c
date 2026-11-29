@@ -24,6 +24,7 @@ void activate(GtkApplication *app, gpointer data) {
     window = gtk_application_window_new(app);
     gtk_window_set_title(GTK_WINDOW(window), "Focus Timer");
     gtk_window_set_default_size(GTK_WINDOW(window), 200, 200);
+    gtk_window_set_resizable(GTK_WINDOW(window), false);
     grid = gtk_grid_new();
     settings_grid = gtk_grid_new();
 
@@ -101,10 +102,7 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(grid), focus_button, 8, 30, 2, 2);
     gtk_grid_attach(GTK_GRID(grid), break_button, 14, 30, 2, 2);
 
-    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 1);
-
-    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 15);
-
+    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 8);
     gtk_grid_attach(GTK_GRID(settings_grid), settings_header_bar, 0, 0, 20, 1);
     gtk_grid_attach(GTK_GRID(settings_grid), focus_setting_text, 5, 2, 4, 2);
     gtk_grid_attach(GTK_GRID(settings_grid), focus_spin_button, 12, 2, 2, 2);
@@ -131,7 +129,8 @@ void activate(GtkApplication *app, gpointer data) {
     ad.sourceID = 0;
     ad.isFirstClick = 1;
     ad.isFocusMode = 1;
-
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(focus_spin_button), ad.FOCUS_M);
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(break_spin_button), ad.BREAK_M);
     g_signal_connect(play_button, "toggled", G_CALLBACK(play_timer), &ad);
     g_signal_connect(reset_button, "clicked", G_CALLBACK(reset_onClick), &ad);
     g_signal_connect(focus_button, "clicked", G_CALLBACK(switch_to_focus_mode),
