@@ -1,15 +1,14 @@
-.settings-header{
+.settings-header {
     border-radius: 16px 16px 0px 0px;
     line-height: 4px;
-    margin-bottom:12px;
+    margin-bottom: 12px;
 }
 
 .settings-grid {
     background-color: @theme_bg_color;
-    margin:32px;
-    border:1px solid rgba(1,1,1,0.7);
+    margin: 32px;
+    border: 1px solid rgba(1, 1, 1, 0.7);
     border-radius: 16px;
-    z-index : 2
 }
 
 .timer-label {
