@@ -12,11 +12,18 @@ typedef struct {
     GtkWidget *grid;
     GtkWidget *focusSpinButton;
     GtkWidget *breakSpinButton;
-    gint64 FOCUS_M;
-    gint64 BREAK_M;
     GtkWidget *overlay;
     GtkMediaStream *alarm;
     GKeyFile *configFile;
+    guint64 FOCUS_M;
+    guint64 BREAK_M;
+    gint64 target;
+    gint64 remainingTotalS;
+    gint64 remainingM;
+    gint64 remainingS;
+    guint64 sourceID;
+    gboolean isFirstClick;
+    gboolean isFocusMode;
 } appData;
 
 #endif // DATA_H_

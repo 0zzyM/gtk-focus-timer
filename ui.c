@@ -1,80 +1,79 @@
 #include "data.h"
 #include "glib.h"
 #include "glibconfig.h"
-#include <gtk/gtk.h>
-#include <stdbool.h>
-#include <stdint.h>
-
-gint64 ms, target, remaining_total_s, remaining_m, remaining_s, sourceID = 0;
-gboolean isFirstClick = 1, isFocusMode = 1, isSettingsOpen = 0;
 
 static void reset_timer(gpointer data) {
-    isFirstClick = 1;
-    if (sourceID != 0) {
-        g_source_remove(sourceID);
-        sourceID = 0;
+
+    appData *aD = data;
+
+    aD->isFirstClick = 1;
+    if (aD->sourceID != 0) {
+        g_source_remove(aD->sourceID);
+        aD->sourceID = 0;
     }
-    appData *uD = data;
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(uD->playButton), 0);
-    gtk_button_set_label(GTK_BUTTON(uD->playButton), "►");
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(aD->playButton), 0);
+    gtk_button_set_label(GTK_BUTTON(aD->playButton), "►");
 
-    gchar *new_label =
-        g_strdup_printf("%02ld:00", (isFocusMode ? uD->FOCUS_M : uD->BREAK_M));
+    gchar *new_label = g_strdup_printf(
+        "%02ld:00", (aD->isFocusMode ? aD->FOCUS_M : aD->BREAK_M));
 
-    gtk_label_set_text(GTK_LABEL(uD->timerLabel), new_label);
+    gtk_label_set_text(GTK_LABEL(aD->timerLabel), new_label);
 }
 
 static void set_focus_time(gpointer data) {
-    appData *uD = data;
+    appData *aD = data;
     gint64 new_focus_m =
-        gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(uD->focusSpinButton));
+        gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(aD->focusSpinButton));
 
-    uD->FOCUS_M = new_focus_m;
-    g_key_file_set_integer(uD->configFile, "USER SETTINGS", "FOCUS_M",
+    aD->FOCUS_M = new_focus_m;
+    g_key_file_set_integer(aD->configFile, "USER SETTINGS", "FOCUS_M",
                            new_focus_m);
 }
 
 static void set_break_time(gpointer data) {
-    appData *uD = data;
+    appData *aD = data;
     gint64 new_break_m =
-        gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(uD->breakSpinButton));
-    uD->BREAK_M = new_break_m;
-    g_key_file_set_integer(uD->configFile, "USER SETTINGS", "BREAK_M",
+        gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(aD->breakSpinButton));
+    aD->BREAK_M = new_break_m;
+    g_key_file_set_integer(aD->configFile, "USER SETTINGS", "BREAK_M",
                            new_break_m);
 }
 
 static void apply_settings(GtkButton *apply_settings_button, gpointer data) {
 
-    appData *uD = data;
-    gtk_overlay_set_clip_overlay(GTK_OVERLAY(uD->overlay),
-                                 GTK_WIDGET(uD->settingsGrid), true);
+    appData *aD = data;
+    gtk_overlay_set_clip_overlay(GTK_OVERLAY(aD->overlay),
+                                 GTK_WIDGET(aD->settingsGrid), true);
     set_focus_time(data);
     set_break_time(data);
-    g_key_file_save_to_file(uD->configFile, "./config.ini", NULL);
-    if (sourceID == 0)
+    g_key_file_save_to_file(aD->configFile, "./config.ini", NULL);
+    if (aD->sourceID == 0)
         reset_timer(data);
 }
 static void close_settings(GtkButton *close_settings_button, gpointer data) {
-    appData *uD = data;
-    gtk_widget_set_visible(uD->settingsGrid, false);
-    gtk_widget_set_sensitive(GTK_WIDGET(uD->grid), true);
+    appData *aD = data;
+    gtk_widget_set_visible(aD->settingsGrid, false);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
 }
 
 static void open_settings(GtkButton *settings_button, gpointer data) {
-    appData *uD = data;
-    gtk_widget_set_visible(uD->settingsGrid, true);
-    gtk_widget_set_sensitive(GTK_WIDGET(uD->grid), false);
+    appData *aD = data;
+    gtk_widget_set_visible(aD->settingsGrid, true);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), false);
 }
 
 static void switch_to_focus_mode(GtkButton *focus_button, gpointer data) {
-    if (isFocusMode != 1)
-        isFocusMode = 1;
+    appData *aD = data;
+    if (aD->isFocusMode != 1)
+        aD->isFocusMode = 1;
     reset_timer(data);
 }
 
 static void switch_to_break_mode(GtkButton *break_button, gpointer data) {
-    if (isFocusMode != 0)
-        isFocusMode = 0;
+
+    appData *aD = data;
+    if (aD->isFocusMode != 0)
+        aD->isFocusMode = 0;
     reset_timer(data);
 }
 
@@ -84,19 +83,19 @@ static void reset_onClick(GtkButton *reset_button, gpointer data) {
 
 static gboolean calculate_remaining(gpointer data) {
 
-    appData *uD = data;
+    appData *aD = data;
 
-    ms = g_get_monotonic_time();
+    gint64 ms = g_get_monotonic_time();
 
-    remaining_total_s = (target - ms + 999999) / 1000000;
-    remaining_m = remaining_total_s / 60;
-    remaining_s = remaining_total_s % 60;
+    aD->remainingTotalS = (aD->target - ms + 999999) / 1000000;
+    aD->remainingM = aD->remainingTotalS / 60;
+    aD->remainingS = aD->remainingTotalS % 60;
 
-    gchar *lbl = g_strdup_printf("%02ld:%02ld", remaining_m, remaining_s);
-    gtk_label_set_text(GTK_LABEL(uD->timerLabel), lbl);
-    if (remaining_total_s <= 0) {
-        gtk_media_stream_set_playing(GTK_MEDIA_STREAM(uD->alarm), 1);
-        gtk_button_set_label(GTK_BUTTON(uD->playButton), "►");
+    gchar *lbl = g_strdup_printf("%02ld:%02ld", aD->remainingM, aD->remainingS);
+    gtk_label_set_text(GTK_LABEL(aD->timerLabel), lbl);
+    if (aD->remainingTotalS <= 0) {
+        gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 1);
+        gtk_button_set_label(GTK_BUTTON(aD->playButton), "►");
         return 0;
     }
     return 1;
@@ -104,25 +103,25 @@ static gboolean calculate_remaining(gpointer data) {
 
 static void play_timer(GtkToggleButton *play_button, gpointer data) {
 
-    appData *uD = data;
+    appData *aD = data;
 
-    if (isFirstClick) {
-        target =
+    if (aD->isFirstClick) {
+        aD->target =
             g_get_monotonic_time() +
-            ((isFocusMode ? uD->FOCUS_M * 60 : uD->BREAK_M * 60) * 1000000);
+            ((aD->isFocusMode ? aD->FOCUS_M * 60 : aD->BREAK_M * 60) * 1000000);
         calculate_remaining(data);
-        isFirstClick = 0;
+        aD->isFirstClick = 0;
     }
     if (gtk_toggle_button_get_active(play_button)) {
-        target = g_get_monotonic_time() + remaining_total_s * 1000000;
+        aD->target = g_get_monotonic_time() + aD->remainingTotalS * 1000000;
         gtk_button_set_label(GTK_BUTTON(play_button), "⏸");
-        sourceID =
+        aD->sourceID =
             g_timeout_add(1000, G_SOURCE_FUNC(calculate_remaining), data);
     } else {
         gtk_button_set_label(GTK_BUTTON(play_button), "►");
-        if (sourceID != 0) {
-            g_source_remove(sourceID);
-            sourceID = 0;
+        if (aD->sourceID != 0) {
+            g_source_remove(aD->sourceID);
+            aD->sourceID = 0;
         }
     }
 }
@@ -232,33 +231,36 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(settings_grid), break_spin_button, 12, 4, 2, 2);
     gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 8, 8, 4, 2);
 
-    static appData ud;
-    ud.timerLabel = timer_label;
-    ud.playButton = play_button;
-    ud.resetButton = reset_button;
-    ud.settingsGrid = settings_grid;
-    ud.grid = grid;
-    ud.focusSpinButton = focus_spin_button;
-    ud.breakSpinButton = break_spin_button;
-    ud.configFile = config_file;
-    ud.FOCUS_M =
+    static appData ad;
+    ad.timerLabel = timer_label;
+    ad.playButton = play_button;
+    ad.resetButton = reset_button;
+    ad.settingsGrid = settings_grid;
+    ad.grid = grid;
+    ad.focusSpinButton = focus_spin_button;
+    ad.breakSpinButton = break_spin_button;
+    ad.configFile = config_file;
+    ad.overlay = overlay;
+    ad.alarm = alarm;
+    ad.FOCUS_M =
         g_key_file_get_integer(config_file, "USER SETTINGS", "FOCUS_M", NULL);
-    ud.BREAK_M =
+    ad.BREAK_M =
         g_key_file_get_integer(config_file, "USER SETTINGS", "BREAK_M", NULL);
-    ud.overlay = overlay;
-    ud.alarm = alarm;
+    ad.sourceID = 0;
+    ad.isFirstClick = 1;
+    ad.isFocusMode = 0;
 
-    g_signal_connect(play_button, "toggled", G_CALLBACK(play_timer), &ud);
-    g_signal_connect(reset_button, "clicked", G_CALLBACK(reset_onClick), &ud);
+    g_signal_connect(play_button, "toggled", G_CALLBACK(play_timer), &ad);
+    g_signal_connect(reset_button, "clicked", G_CALLBACK(reset_onClick), &ad);
     g_signal_connect(focus_button, "clicked", G_CALLBACK(switch_to_focus_mode),
-                     &ud);
+                     &ad);
     g_signal_connect(break_button, "clicked", G_CALLBACK(switch_to_break_mode),
-                     &ud);
+                     &ad);
     g_signal_connect(settings_button, "clicked", G_CALLBACK(open_settings),
-                     &ud);
+                     &ad);
     g_signal_connect(close_settings_button, "clicked",
-                     G_CALLBACK(close_settings), &ud);
+                     G_CALLBACK(close_settings), &ad);
     g_signal_connect(apply_settings_button, "clicked",
-                     G_CALLBACK(apply_settings), &ud);
+                     G_CALLBACK(apply_settings), &ad);
     gtk_window_present(GTK_WINDOW(window));
 }
