@@ -4,16 +4,20 @@
     margin-bottom: 12px;
 }
 
+.grid {
+    -gtk-icon-size: 20px;
+}
+
 .settings-grid {
     background-color: @theme_bg_color;
-    margin: 32px;
+    margin: 16px;
     border: 1px solid rgba(1, 1, 1, 0.7);
     border-radius: 16px;
 }
 
 .timer-label {
     padding: 48px 32px;
-    margin-bottom: 12px;
+    margin-bottom: 24px;
     font-size: 64px;
 }
 
@@ -26,6 +30,12 @@
 
 .play-btn {
     min-width: 20px;
-    border: 1px solid white;
+    min-height: 20px;
     border-radius: 999px;
+}
+
+.apply-settings-btn {
+    min-width: 20px;
+    min-height: 20px;
+    margin-bottom: 12px;
 }
