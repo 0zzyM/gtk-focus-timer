@@ -22,6 +22,7 @@ void activate(GtkApplication *app, gpointer data) {
     g_object_unref(css);
 
     window = gtk_application_window_new(app);
+    gtk_window_set_icon_name(GTK_WINDOW(window), "clock-symbolic");
     gtk_window_set_title(GTK_WINDOW(window), "Focus Timer");
     gtk_window_set_default_size(GTK_WINDOW(window), 200, 200);
     gtk_window_set_resizable(GTK_WINDOW(window), false);
