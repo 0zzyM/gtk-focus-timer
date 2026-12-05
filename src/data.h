@@ -9,6 +9,7 @@ typedef struct {
     GtkWidget *playButton;
     GtkWidget *resetButton;
     GtkWidget *settingsGrid;
+    GtkWidget *alarmGrid;
     GtkWidget *grid;
     GtkWidget *focusSpinButton;
     GtkWidget *breakSpinButton;
