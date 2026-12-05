@@ -60,9 +60,31 @@ void close_settings(GtkButton *close_settings_button, gpointer data) {
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
 }
 
+void turnoff_alarm(GtkButton *alarm_close_button, gpointer data) {
+    appData *aD = data;
+    gtk_widget_set_visible(aD->alarmGrid, false);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
+    gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
+}
+
+void turnoff_and_switch_alarm(GtkButton *alarm_switch_button, gpointer data) {
+    appData *aD = data;
+    gtk_widget_set_visible(aD->alarmGrid, false);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
+    gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
+    aD->isFocusMode = !aD->isFocusMode;
+    reset_timer(data);
+}
+
 void open_settings(GtkButton *settings_button, gpointer data) {
     appData *aD = data;
     gtk_widget_set_visible(aD->settingsGrid, true);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), false);
+}
+
+void open_alarm_window(gpointer data) {
+    appData *aD = data;
+    gtk_widget_set_visible(aD->alarmGrid, true);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), false);
 }
 
@@ -100,7 +122,8 @@ static gboolean calculate_remaining(gpointer data) {
     if (aD->remainingTotalS <= 0) {
         gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 1);
         gtk_button_set_icon_name(GTK_BUTTON(aD->playButton),
-                                 "media-playback-start");
+                                 "media-playback-start-symbolic");
+        open_alarm_window(data);
         return 0;
     }
     return 1;
