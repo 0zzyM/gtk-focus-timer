@@ -10,7 +10,10 @@ void activate(GtkApplication *app, gpointer data) {
         *break_button, *overlay, *focus_spin_button, *break_spin_button,
         *focus_setting_text, *break_setting_text, *close_settings_button,
         *apply_settings_button, *settings_header_bar, *settings_header_layout,
-        *settings_title_label;
+        *settings_title_label, *alarm_grid, *alarm_header_bar,
+        *alarm_title_label, *alarm_close_button, *alarm_label,
+        *alarm_switch_button;
+
     GtkCssProvider *css = gtk_css_provider_new();
     GtkMediaStream *alarm;
     GKeyFile *config_file;
@@ -28,16 +31,21 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_window_set_resizable(GTK_WINDOW(window), false);
     grid = gtk_grid_new();
     settings_grid = gtk_grid_new();
+    alarm_grid = gtk_grid_new();
 
     overlay = gtk_overlay_new();
     gtk_window_set_child(GTK_WINDOW(window), overlay);
     gtk_overlay_set_child(GTK_OVERLAY(overlay), grid);
     gtk_overlay_add_overlay(GTK_OVERLAY(overlay), settings_grid);
+    gtk_overlay_add_overlay(GTK_OVERLAY(overlay), alarm_grid);
     gtk_widget_set_visible(settings_grid, false);
+    gtk_widget_set_visible(alarm_grid, false);
     gtk_widget_set_halign(grid, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(grid, GTK_ALIGN_CENTER);
     gtk_widget_set_halign(settings_grid, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(settings_grid, GTK_ALIGN_CENTER);
+    gtk_widget_set_halign(alarm_grid, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign(alarm_grid, GTK_ALIGN_CENTER);
 
     config_file = g_key_file_new();
     g_key_file_load_from_file(config_file, "./assets/config.ini",
@@ -62,11 +70,17 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_media_file_set_filename(GTK_MEDIA_FILE(alarm), "./assets/alarm.wav");
 
     settings_header_bar = gtk_header_bar_new();
+    alarm_header_bar = gtk_header_bar_new();
     settings_title_label = gtk_label_new("Settings");
+    alarm_title_label = gtk_label_new("Alarm");
     gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(settings_header_bar),
                                           0);
+    gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(alarm_header_bar), 0);
     gtk_header_bar_set_title_widget(GTK_HEADER_BAR(settings_header_bar),
                                     settings_title_label);
+    gtk_header_bar_set_title_widget(GTK_HEADER_BAR(alarm_header_bar),
+                                    alarm_title_label);
+
     focus_spin_button = gtk_spin_button_new_with_range(1, 60, 1);
     break_spin_button = gtk_spin_button_new_with_range(1, 60, 1);
     focus_setting_text = gtk_label_new("Focus time:");
@@ -76,6 +90,12 @@ void activate(GtkApplication *app, gpointer data) {
         gtk_button_new_from_icon_name("window-close-symbolic");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(settings_header_bar),
                             close_settings_button);
+
+    alarm_label = gtk_label_new("Time's up!");
+    alarm_switch_button = gtk_button_new_with_label("Turn off and switch mode");
+    alarm_close_button = gtk_button_new_from_icon_name("window-close-symbolic");
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(alarm_header_bar),
+                            alarm_close_button);
 
     gtk_widget_add_css_class(GTK_WIDGET(timer_label), "timer-label");
     gtk_widget_add_css_class(GTK_WIDGET(play_button), "play-btn");
@@ -89,6 +109,11 @@ void activate(GtkApplication *app, gpointer data) {
                              "settings-header");
     gtk_widget_add_css_class(GTK_WIDGET(apply_settings_button),
                              "apply-settings-btn");
+
+    gtk_widget_add_css_class(GTK_WIDGET(alarm_header_bar), "settings-header");
+    gtk_widget_add_css_class(GTK_WIDGET(alarm_grid), "alarm-grid");
+    gtk_widget_add_css_class(GTK_WIDGET(alarm_switch_button),
+                             "alarm-switch-btn");
 
     gtk_widget_set_cursor_from_name(play_button, "pointer");
     gtk_widget_set_cursor_from_name(settings_button, "pointer");
@@ -112,12 +137,18 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(settings_grid), apply_settings_button, 12, 8, 2,
                     2);
 
+    gtk_grid_set_row_spacing(GTK_GRID(settings_grid), 20);
+    gtk_grid_attach(GTK_GRID(alarm_grid), alarm_header_bar, 0, 0, 20, 1);
+    gtk_grid_attach(GTK_GRID(alarm_grid), alarm_label, 10, 4, 2, 2);
+    gtk_grid_attach(GTK_GRID(alarm_grid), alarm_switch_button, 10, 8, 2, 2);
+
     static appData ad;
     ad.timerLabel = timer_label;
     ad.playButton = play_button;
     ad.resetButton = reset_button;
     ad.settingsGrid = settings_grid;
     ad.grid = grid;
+    ad.alarmGrid = alarm_grid;
     ad.focusSpinButton = focus_spin_button;
     ad.breakSpinButton = break_spin_button;
     ad.configFile = config_file;
@@ -144,5 +175,21 @@ void activate(GtkApplication *app, gpointer data) {
                      G_CALLBACK(close_settings), &ad);
     g_signal_connect(apply_settings_button, "clicked",
                      G_CALLBACK(apply_settings), &ad);
+    g_signal_connect(alarm_close_button, "clicked", G_CALLBACK(turnoff_alarm),
+                     &ad);
+    g_signal_connect(alarm_switch_button, "clicked",
+                     G_CALLBACK(turnoff_and_switch_alarm), &ad);
     gtk_window_present(GTK_WINDOW(window));
 }
+
+
+
+
+
+
+
+
+
+
+
+
