@@ -15,6 +15,19 @@
     border-radius: 16px;
 }
 
+.alarm-grid {
+    background-color: @theme_bg_color;
+    margin: 100px;
+    border: 1px solid rgba(1, 1, 1, 0.7);
+    font-size: 12px;
+    border-radius: 16px;
+}
+
+.alarm-switch-btn {
+    padding: 12px;
+    font-size: 12px;
+}
+
 .timer-label {
     padding: 48px 32px;
     margin-bottom: 24px;
