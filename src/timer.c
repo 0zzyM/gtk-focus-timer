@@ -16,8 +16,7 @@ void reset_timer(gpointer data) {
         aD->sourceID = 0;
     }
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(aD->playButton), 0);
-    gtk_button_set_label(GTK_BUTTON(aD->playButton), "►");
-
+    gtk_button_set_icon_name(GTK_BUTTON(aD->playButton), "media-playback-start-symbolic");
     gchar *new_label = g_strdup_printf(
         "%02ld:00", (aD->isFocusMode ? aD->FOCUS_M : aD->BREAK_M));
 
@@ -65,6 +64,7 @@ void turnoff_alarm(GtkButton *alarm_close_button, gpointer data) {
     gtk_widget_set_visible(aD->alarmGrid, false);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
     gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
+    reset_timer(data);
 }
 
 void turnoff_and_switch_alarm(GtkButton *alarm_switch_button, gpointer data) {
