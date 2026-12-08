@@ -72,6 +72,17 @@ void turnoff_and_switch_alarm(GtkButton *alarm_switch_button, gpointer data) {
     gtk_widget_set_visible(aD->alarmGrid, false);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
     gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
+    if (aD->isFocusMode) {
+        gtk_widget_remove_css_class(GTK_WIDGET(aD->focusButton),
+                                    "action-btn-active");
+        gtk_widget_add_css_class(GTK_WIDGET(aD->breakButton),
+                                "action-btn-active");
+    } else {
+        gtk_widget_remove_css_class(GTK_WIDGET(aD->breakButton),
+                                    "action-btn-active");
+        gtk_widget_add_css_class(GTK_WIDGET(aD->focusButton),
+                                "action-btn-active");
+    }
     aD->isFocusMode = !aD->isFocusMode;
     reset_timer(data);
 }
@@ -90,16 +101,25 @@ void open_alarm_window(gpointer data) {
 
 void switch_to_focus_mode(GtkButton *focus_button, gpointer data) {
     appData *aD = data;
-    if (aD->isFocusMode != 1)
+    if (aD->isFocusMode != 1){
         aD->isFocusMode = 1;
+        gtk_widget_remove_css_class(GTK_WIDGET(aD->breakButton),
+                                    "action-btn-active");
+        gtk_widget_add_css_class(GTK_WIDGET(aD->focusButton),
+                                 "action-btn-active");
+    }
     reset_timer(data);
 }
 
 void switch_to_break_mode(GtkButton *break_button, gpointer data) {
 
     appData *aD = data;
-    if (aD->isFocusMode != 0)
+    if (aD->isFocusMode != 0) {
         aD->isFocusMode = 0;
+        gtk_widget_remove_css_class(GTK_WIDGET(aD->focusButton),
+                                    "action-btn-active");
+        gtk_widget_add_css_class(GTK_WIDGET(aD->breakButton), "action-btn-active");
+    }
     reset_timer(data);
 }
 

@@ -7,6 +7,8 @@
 typedef struct {
     GtkWidget *timerLabel;
     GtkWidget *playButton;
+    GtkWidget *focusButton;
+    GtkWidget *breakButton;
     GtkWidget *resetButton;
     GtkWidget *settingsGrid;
     GtkWidget *alarmGrid;

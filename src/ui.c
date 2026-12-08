@@ -110,11 +110,12 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_widget_add_css_class(GTK_WIDGET(apply_settings_button),
                              "apply-settings-btn");
 
+    gtk_widget_add_css_class(GTK_WIDGET(focus_button), "action-btn-active");
+
+
     gtk_widget_add_css_class(GTK_WIDGET(alarm_header_bar), "settings-header");
     gtk_widget_add_css_class(GTK_WIDGET(alarm_grid), "alarm-grid");
-    gtk_widget_add_css_class(GTK_WIDGET(alarm_switch_button),
-                             "alarm-switch-btn");
-
+    gtk_widget_add_css_class(GTK_WIDGET(alarm_switch_button),"alarm-switch-btn");
     gtk_widget_set_cursor_from_name(play_button, "pointer");
     gtk_widget_set_cursor_from_name(settings_button, "pointer");
     gtk_widget_set_cursor_from_name(reset_button, "pointer");
@@ -144,6 +145,8 @@ void activate(GtkApplication *app, gpointer data) {
 
     static appData ad;
     ad.timerLabel = timer_label;
+    ad.focusButton = focus_button;
+    ad.breakButton = break_button;
     ad.playButton = play_button;
     ad.resetButton = reset_button;
     ad.settingsGrid = settings_grid;
