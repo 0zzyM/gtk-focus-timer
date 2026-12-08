@@ -19,13 +19,13 @@
     background-color: @theme_bg_color;
     margin: 100px;
     border: 1px solid rgba(1, 1, 1, 0.7);
-    font-size: 12px;
+    font-size: 16px;
     border-radius: 16px;
 }
 
 .alarm-switch-btn {
-    padding: 12px;
-    font-size: 12px;
+    margin: 18px 10px;
+    font-size: 16px;
 }
 
 .timer-label {
@@ -39,6 +39,10 @@
     margin-bottom: 12px;
     border: none;
     font-size: 18px;
+}
+
+.action-btn-active {
+    border-bottom:  1px solid black
 }
 
 .play-btn {
