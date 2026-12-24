@@ -33,8 +33,11 @@ typedef struct {
 
 
 typedef struct {
-    guint8 *focusM;
-    guint8 *breakM;
-} appSettings;
+    gint64 FOCUS_M;
+    gint64 BREAK_M;
+    GKeyFile *configFile;
+} AppConfig;
+
+AppConfig* load_app_settings();
 
 #endif // DATA_H_

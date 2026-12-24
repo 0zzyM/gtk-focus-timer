@@ -1,6 +1,5 @@
 #include "data.h"
 #include "glib.h"
-#include "glibconfig.h"
 #include "gtk/gtk.h"
 #include "timer.h"
 
@@ -16,7 +15,7 @@ void activate(GtkApplication *app, gpointer data) {
 
     GtkCssProvider *css = gtk_css_provider_new();
     GtkMediaStream *alarm;
-    GKeyFile *config_file;
+    AppConfig *appConfig;
 
     gtk_css_provider_load_from_path(css, "./assets/style.css");
     gtk_style_context_add_provider_for_display(
@@ -47,17 +46,10 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_widget_set_halign(alarm_grid, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(alarm_grid, GTK_ALIGN_CENTER);
 
-    config_file = g_key_file_new();
-    g_key_file_load_from_file(config_file, "./assets/config.ini",
-                              G_KEY_FILE_NONE, NULL);
-
-    gint64 FOCUS_M =
-        g_key_file_get_integer(config_file, "USER SETTINGS", "FOCUS_M", NULL);
-    gint64 BREAK_M =
-        g_key_file_get_integer(config_file, "USER SETTINGS", "BREAK_M", NULL);
+    appConfig = load_app_settings();
 
     settings_button = gtk_button_new_from_icon_name("emblem-system-symbolic");
-    gchar *timer_str = g_strdup_printf("%02ld:00", FOCUS_M);
+    gchar *timer_str = g_strdup_printf("%02ld:00", appConfig->FOCUS_M);
     timer_label = gtk_label_new(timer_str);
     play_button = gtk_toggle_button_new();
     gtk_button_set_icon_name(GTK_BUTTON(play_button),
@@ -152,13 +144,11 @@ void activate(GtkApplication *app, gpointer data) {
     ad.alarmGrid = alarm_grid;
     ad.focusSpinButton = focus_spin_button;
     ad.breakSpinButton = break_spin_button;
-    ad.configFile = config_file;
+    ad.configFile = appConfig->configFile;
     ad.overlay = overlay;
     ad.alarm = alarm;
-    ad.FOCUS_M =
-        g_key_file_get_integer(config_file, "USER SETTINGS", "FOCUS_M", NULL);
-    ad.BREAK_M =
-        g_key_file_get_integer(config_file, "USER SETTINGS", "BREAK_M", NULL);
+    ad.FOCUS_M = appConfig->FOCUS_M;
+    ad.BREAK_M = appConfig->BREAK_M;
     ad.sourceID = 0;
     ad.isFirstClick = 1;
     ad.isFocusMode = 1;
