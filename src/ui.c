@@ -102,6 +102,7 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_widget_add_css_class(GTK_WIDGET(settings_button), "action-btn");
     gtk_widget_add_css_class(GTK_WIDGET(reset_button), "action-btn");
     gtk_widget_add_css_class(GTK_WIDGET(focus_button), "action-btn");
+    gtk_widget_add_css_class(GTK_WIDGET(focus_button), "action-btn-active");
     gtk_widget_add_css_class(GTK_WIDGET(break_button), "action-btn");
     gtk_widget_add_css_class(GTK_WIDGET(grid), "grid");
     gtk_widget_add_css_class(GTK_WIDGET(settings_grid), "settings-grid");
@@ -109,9 +110,6 @@ void activate(GtkApplication *app, gpointer data) {
                              "settings-header");
     gtk_widget_add_css_class(GTK_WIDGET(apply_settings_button),
                              "apply-settings-btn");
-
-    gtk_widget_add_css_class(GTK_WIDGET(focus_button), "action-btn-active");
-
 
     gtk_widget_add_css_class(GTK_WIDGET(alarm_header_bar), "settings-header");
     gtk_widget_add_css_class(GTK_WIDGET(alarm_grid), "alarm-grid");

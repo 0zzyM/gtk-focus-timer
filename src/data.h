@@ -2,9 +2,11 @@
 #define DATA_H_
 
 #include "glib.h"
+#include "glibconfig.h"
 #include <gtk/gtk.h>
 
 typedef struct {
+    GtkWidget *window;
     GtkWidget *timerLabel;
     GtkWidget *playButton;
     GtkWidget *focusButton;
@@ -28,5 +30,11 @@ typedef struct {
     gboolean isFirstClick;
     gboolean isFocusMode;
 } appData;
+
+
+typedef struct {
+    guint8 *focusM;
+    guint8 *breakM;
+} appSettings;
 
 #endif // DATA_H_

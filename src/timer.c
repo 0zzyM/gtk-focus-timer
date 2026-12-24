@@ -144,6 +144,8 @@ static gboolean calculate_remaining(gpointer data) {
         gtk_button_set_icon_name(GTK_BUTTON(aD->playButton),
                                  "media-playback-start-symbolic");
         open_alarm_window(data);
+        gtk_window_unminimize(GTK_WINDOW(aD->window));
+        gtk_window_present(GTK_WINDOW(aD->window));
         return 0;
     }
     return 1;
