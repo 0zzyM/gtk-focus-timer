@@ -17,7 +17,7 @@ void reset_onClick(GtkButton *reset_button, gpointer data);
 static gboolean calculate_remaining(gpointer data);
 void play_timer(GtkToggleButton *play_button, gpointer data);
 
-void close_settings(GtkButton *close_settings_button, gpointer data);
+void close_settings_on_click(GtkButton *close_settings_button, gpointer data);
 void open_settings(GtkButton *settings_button, gpointer data);
 void apply_settings(GtkButton *apply_settings_button, gpointer data);
 

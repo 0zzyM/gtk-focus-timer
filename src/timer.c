@@ -6,6 +6,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+void close_settings( gpointer data) {
+    appData *aD = data;
+    gtk_widget_set_visible(aD->settingsGrid, false);
+    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
+}
+
+
 void reset_timer(gpointer data) {
 
     appData *aD = data;
@@ -52,11 +59,10 @@ void apply_settings(GtkButton *apply_settings_button, gpointer data) {
     g_key_file_save_to_file(aD->configFile, "./assets/config.ini", NULL);
     if (aD->sourceID == 0)
         reset_timer(data);
+    close_settings(data);
 }
-void close_settings(GtkButton *close_settings_button, gpointer data) {
-    appData *aD = data;
-    gtk_widget_set_visible(aD->settingsGrid, false);
-    gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
+void close_settings_on_click(GtkButton *close_settings_button, gpointer data) {
+    close_settings(data);
 }
 
 void turnoff_alarm(GtkButton *alarm_close_button, gpointer data) {

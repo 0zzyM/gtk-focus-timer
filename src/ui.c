@@ -134,6 +134,7 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(alarm_grid), alarm_switch_button, 10, 8, 2, 2);
 
     static appData ad;
+    ad.window = window;
     ad.timerLabel = timer_label;
     ad.focusButton = focus_button;
     ad.breakButton = break_button;
@@ -163,7 +164,7 @@ void activate(GtkApplication *app, gpointer data) {
     g_signal_connect(settings_button, "clicked", G_CALLBACK(open_settings),
                      &ad);
     g_signal_connect(close_settings_button, "clicked",
-                     G_CALLBACK(close_settings), &ad);
+                     G_CALLBACK(close_settings_on_click), &ad);
     g_signal_connect(apply_settings_button, "clicked",
                      G_CALLBACK(apply_settings), &ad);
     g_signal_connect(alarm_close_button, "clicked", G_CALLBACK(turnoff_alarm),
