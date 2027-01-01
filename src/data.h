@@ -5,6 +5,8 @@
 #include "glibconfig.h"
 #include <gtk/gtk.h>
 
+#define CONFIG_PATH "./assets/config.ini"
+
 typedef struct {
     GtkWidget *window;
     GtkWidget *timerLabel;
