@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 void close_settings( gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gtk_widget_set_visible(aD->settingsGrid, false);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
 }
@@ -15,7 +15,7 @@ void close_settings( gpointer data) {
 
 void reset_timer(gpointer data) {
 
-    appData *aD = data;
+    AppData *aD = data;
 
     aD->isFirstClick = 1;
     if (aD->sourceID != 0) {
@@ -31,7 +31,7 @@ void reset_timer(gpointer data) {
 }
 
 void set_focus_time(gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gint64 new_focus_m =
         gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(aD->focusSpinButton));
 
@@ -41,7 +41,7 @@ void set_focus_time(gpointer data) {
 }
 
 void set_break_time(gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gint64 new_break_m =
         gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(aD->breakSpinButton));
     aD->BREAK_M = new_break_m;
@@ -51,7 +51,7 @@ void set_break_time(gpointer data) {
 
 void apply_settings(GtkButton *apply_settings_button, gpointer data) {
 
-    appData *aD = data;
+    AppData *aD = data;
     gtk_overlay_set_clip_overlay(GTK_OVERLAY(aD->overlay),
                                  GTK_WIDGET(aD->settingsGrid), true);
     set_focus_time(data);
@@ -66,7 +66,7 @@ void close_settings_on_click(GtkButton *close_settings_button, gpointer data) {
 }
 
 void turnoff_alarm(GtkButton *alarm_close_button, gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gtk_widget_set_visible(aD->alarmGrid, false);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
     gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
@@ -74,7 +74,7 @@ void turnoff_alarm(GtkButton *alarm_close_button, gpointer data) {
 }
 
 void turnoff_and_switch_alarm(GtkButton *alarm_switch_button, gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gtk_widget_set_visible(aD->alarmGrid, false);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), true);
     gtk_media_stream_set_playing(GTK_MEDIA_STREAM(aD->alarm), 0);
@@ -94,19 +94,19 @@ void turnoff_and_switch_alarm(GtkButton *alarm_switch_button, gpointer data) {
 }
 
 void open_settings(GtkButton *settings_button, gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gtk_widget_set_visible(aD->settingsGrid, true);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), false);
 }
 
 void open_alarm_window(gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     gtk_widget_set_visible(aD->alarmGrid, true);
     gtk_widget_set_sensitive(GTK_WIDGET(aD->grid), false);
 }
 
 void switch_to_focus_mode(GtkButton *focus_button, gpointer data) {
-    appData *aD = data;
+    AppData *aD = data;
     if (aD->isFocusMode != 1){
         aD->isFocusMode = 1;
         gtk_widget_remove_css_class(GTK_WIDGET(aD->breakButton),
@@ -119,7 +119,7 @@ void switch_to_focus_mode(GtkButton *focus_button, gpointer data) {
 
 void switch_to_break_mode(GtkButton *break_button, gpointer data) {
 
-    appData *aD = data;
+    AppData *aD = data;
     if (aD->isFocusMode != 0) {
         aD->isFocusMode = 0;
         gtk_widget_remove_css_class(GTK_WIDGET(aD->focusButton),
@@ -135,7 +135,7 @@ void reset_onClick(GtkButton *reset_button, gpointer data) {
 
 static gboolean calculate_remaining(gpointer data) {
 
-    appData *aD = data;
+    AppData *aD = data;
 
     gint64 ms = g_get_monotonic_time();
 
@@ -159,7 +159,7 @@ static gboolean calculate_remaining(gpointer data) {
 
 void play_timer(GtkToggleButton *play_button, gpointer data) {
 
-    appData *aD = data;
+    AppData *aD = data;
 
     if (aD->isFirstClick) {
         aD->target =

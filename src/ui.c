@@ -133,7 +133,7 @@ void activate(GtkApplication *app, gpointer data) {
     gtk_grid_attach(GTK_GRID(alarm_grid), alarm_label, 10, 4, 2, 2);
     gtk_grid_attach(GTK_GRID(alarm_grid), alarm_switch_button, 10, 8, 2, 2);
 
-    static appData ad;
+    static AppData ad;
     ad.window = window;
     ad.timerLabel = timer_label;
     ad.focusButton = focus_button;
