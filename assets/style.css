@@ -11,14 +11,14 @@
 .settings-grid {
     background-color: @theme_bg_color;
     margin: 16px;
-    border: 1px solid rgba(1, 1, 1, 0.7);
+    border: 1px solid rgba(1, 1, 1, 0.5);
     border-radius: 16px;
 }
 
 .alarm-grid {
     background-color: @theme_bg_color;
     margin: 100px;
-    border: 1px solid rgba(1, 1, 1, 0.7);
+    border: 1px solid rgba(1, 1, 1, 0.5);
     font-size: 16px;
     border-radius: 16px;
 }
@@ -42,7 +42,7 @@
 }
 
 .action-btn-active {
-    border-bottom:  1px solid black
+    border-bottom:  2px solid @theme_text_color ;
 }
 
 .play-btn {
